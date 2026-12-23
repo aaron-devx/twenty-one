@@ -2,7 +2,7 @@
 
 A first-person 1v1 card duel in a dark room full of old televisions. Two people share one deck of 1 to 11, whoever is closest to 21 wins the round, and a machine punishes the loser.
 
-The tone is a thriller: tense, dirty, a little theatrical. No ghosts, and nothing worse than blocks coming apart and red paint. Everything drawn or heard is made for this game.
+The tone is a thriller: tense, dirty, a little theatrical. No ghosts, and nothing worse than blocks coming apart and red paint. Everything you see is painted in code, and every sound was cut and mixed for this game (`snd/CREDITS.txt`).
 
 ## Files
 
