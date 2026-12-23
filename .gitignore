@@ -2,3 +2,5 @@ dist/
 ref/
 *.jks
 password.txt
+node_modules/
+shots/

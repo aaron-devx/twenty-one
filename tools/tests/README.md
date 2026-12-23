@@ -1,6 +1,8 @@
 # Checks for Twenty-One
 
-Run from the game folder: `KIND=saw node tools/shot.js index.html /tmp/out tools/tests/i1.js 1280x720`
+They need Playwright: `npm install --no-save playwright && npx playwright install chromium`. CHROME=/path/to/chrome picks another browser.
+
+Run from the game folder: `KIND=saw node tools/shot.js index.html shots tools/tests/i1.js 1280x720`
 (add `touch` at the end for a phone, for example `844x390 touch`). KIND is saw, chair or water. Pictures land in the output folder.
 Each takes under a minute with software graphics; up to four can run side by side.
 

@@ -1,11 +1,11 @@
 // The APK's files in real time, as on a slow phone: nothing is stepped by hand. Prints what the game does second by second, what it compiles, and how long frames take.
 // HAND=0 leaves the phone's movement sensor silent.
 // Usage: [SECS=40] [THROTTLE=4] [SIZE=844x390] [DPR=2.6] [FROM=dist/www] node tools/tests/real.js [outdir]
-const fs = require('fs'), path = require('path'), { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..'), OUT = process.argv[2] || '/tmp/real', E = process.env, dir = path.resolve(ROOT, E.FROM || 'dist/www'); fs.mkdirSync(OUT, { recursive: true });
 const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', mp3: 'audio/mpeg', txt: 'text/plain' }, [w, h] = (E.SIZE || '844x390').split('x').map(Number);
 (async () => {
-  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
+  const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
   const cx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: +E.DPR || 2.6, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (Linux; Android 14; SM-A155F; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.0.0 Mobile Safari/537.36 TwentyOneApp/1' }), page = await cx.newPage(), t0 = Date.now(), errors = [], say = (...a) => console.log(((Date.now() - t0) / 1000).toFixed(1).padStart(6), ...a);
   page.on('pageerror', e => { errors.push(e.message); say('ERROR', (e.stack || e.message).slice(0, 700)); }); page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') say('console', m.text().slice(0, 300)); });
   await cx.route('**/*', r => { const u = new URL(r.request().url()); if (!/^https?:$/.test(u.protocol)) return r.continue(); const f = path.join(dir, u.pathname === '/' ? 'index.html' : u.pathname); if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: '' }); r.fulfill({ status: 200, contentType: TYPES[f.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(f) }); });

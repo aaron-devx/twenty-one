@@ -1,11 +1,11 @@
 // The website version with the internet switched off, and the files inside the APK as Android's web view gets them.
 // Usage: node tools/tests/offline.js web|apk [outdir]
-const fs = require('fs'), path = require('path'), http = require('http'), { execSync } = require('child_process'), { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const fs = require('fs'), path = require('path'), http = require('http'), { execSync } = require('child_process'), { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..'), kind = process.argv[2] || 'web', OUT = process.argv[3] || '/tmp/offline'; fs.mkdirSync(OUT, { recursive: true });
 const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', mp3: 'audio/mpeg', png: 'image/png', txt: 'text/plain', webmanifest: 'application/manifest+json' }, type = f => TYPES[f.split('.').pop()] || 'application/octet-stream';
 const out = [], ok = (n, v) => { out.push((v ? 'ok   ' : 'FAIL ') + n); };
 (async () => {
-  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio', ...(kind === 'apk' ? ['--autoplay-policy=no-user-gesture-required'] : [])] });
+  const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio', ...(kind === 'apk' ? ['--autoplay-policy=no-user-gesture-required'] : [])] });
   const ua = 'Mozilla/5.0 (Linux; Android 15; Pixel 8 Build/AP4A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.0.0 Mobile Safari/537.36' + (kind === 'apk' ? ' TwentyOneApp/1' : '');
   const cx = await b.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, userAgent: ua }), page = await cx.newPage(), errors = [], asked = [];
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); page.on('request', q => asked.push(q.url()));

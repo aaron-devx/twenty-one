@@ -2,7 +2,7 @@
 // Usage: node tools/shot.js <page> <outdir> <script.js> [WxH] [touch]
 // The script exports async (page, shot, h) => {...}. shot('name') saves outdir/name.jpg.
 const path = require('path'), fs = require('fs'), http = require('http');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require('playwright');
 const ROOT = path.resolve(process.env.ROOT || path.join(__dirname, '..'));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json', '.txt': 'text/plain' };
 exports.serve = () => new Promise(done => {
@@ -11,7 +11,7 @@ exports.serve = () => new Promise(done => {
 });
 exports.open = async (o = {}) => {
   const srv = await exports.serve();
-  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=no-user-gesture-required', ...(o.args || [])] });
+  const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=no-user-gesture-required', ...(o.args || [])] });
   const cx = await b.newContext({ viewport: o.size || { width: 1280, height: 720 }, deviceScaleFactor: o.dpr || 1, hasTouch: !!o.touch, isMobile: !!o.touch, userAgent: o.touch ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' : undefined });
   const page = await cx.newPage(); const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + (e.stack || e.message))); page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
