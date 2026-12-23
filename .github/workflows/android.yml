@@ -23,7 +23,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          script: node tools/tests/phone.js download/Twenty-One.apk phone
+          script: TEXT=1 node tools/tests/phone.js download/Twenty-One.apk phone
       - uses: actions/upload-artifact@v7
         if: always()
         with:
