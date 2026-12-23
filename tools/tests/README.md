@@ -24,4 +24,4 @@ The finished versions (run `node tools/build.js` and `android/build.sh` first):
 - `webkit.js` the website version in WebKit, the engine of Safari (needs webkit2gtk-driver and xvfb)
 - `real.js` the APK's files in real time, as on a slow phone with its movement sensor on, from the menu to my first turn
 - `cost.js` how heavy one picture is, part by part (software graphics: only the proportions count)
-- `phone.js` the APK itself on an Android emulator: start, a match by touch, the home screen and back. GitHub runs it under Actions > Android
+- `phone.js` the APK itself on an Android emulator: start, a match by touch, the home screen and back, and a picture taken away on purpose, which has to come back. It looks at the real screen: the page's own answers don't show a frozen picture. GitHub runs it under Actions > Android

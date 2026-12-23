@@ -5,8 +5,15 @@ permissions:
   contents: read
 jobs:
   android:
+    name: Android ${{ matrix.android }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { android: 14, api: 34, gpu: swiftshader_indirect } # its old web view can lose the picture right after the intro
+          - { android: 16, api: 36, gpu: guest }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -19,7 +26,8 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -no-snapshot -noaudio -no-boot-anim
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -27,5 +35,5 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: phone
+          name: android-${{ matrix.android }}
           path: phone

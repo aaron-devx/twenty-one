@@ -92,14 +92,31 @@
   // ------------------------------------------------------------------ my sight
 
   const QUAD = 'varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }';
+  // Edges without steps. On a computer the graphics card does it with four samples for every point. Copying those together makes some phones stutter
+  // (three.js issue 34599), so there it is done in the finished picture: along an edge to both of its ends, and then as far beside it as the step is off (FXAA).
+  const SAMPLES = `
+      #define clean(v) texture2D(tS,v).rgb
+      `, SMOOTH = `
+      float lum(vec2 v){ return dot(texture2D(tS,v).rgb,vec3(.299,.587,.114)); }
+      vec3 clean(vec2 v){
+        vec2 s=1./uRes; float m=lum(v), n=lum(v+vec2(0.,s.y)), o=lum(v-vec2(0.,s.y)), e=lum(v+vec2(s.x,0.)), w=lum(v-vec2(s.x,0.));
+        float range=max(m,max(max(n,o),max(e,w)))-min(m,min(min(n,o),min(e,w))); if(range<max(.03,max(m,max(max(n,o),max(e,w)))*.10)) return texture2D(tS,v).rgb;
+        float ne=lum(v+s), sw=lum(v-s), nw=lum(v+vec2(-s.x,s.y)), se=lum(v+vec2(s.x,-s.y));
+        bool lies=abs(nw+sw-2.*w)+2.*abs(n+o-2.*m)+abs(ne+se-2.*e)>=abs(nw+ne-2.*n)+2.*abs(w+e-2.*m)+abs(sw+se-2.*o);
+        float l1=lies?o:w, l2=lies?n:e, g1=abs(l1-m), g2=abs(l2-m), over=.25*max(g1,g2), st=lies?s.y:s.x, mid; if(g1>=g2){ st=-st; mid=.5*(l1+m); } else mid=.5*(l2+m);
+        vec2 p=v; if(lies) p.y+=st*.5; else p.x+=st*.5; vec2 d=lies?vec2(s.x,0.):vec2(0.,s.y), p1=p-d, p2=p+d; float a=lum(p1)-mid, b=lum(p2)-mid, k=1.5; bool x1=abs(a)>=over, x2=abs(b)>=over;
+        for(int i=0;i<8;i++){ if(!x1){ p1-=d*k; a=lum(p1)-mid; x1=abs(a)>=over; } if(!x2){ p2+=d*k; b=lum(p2)-mid; x2=abs(b)>=over; } if(x1&&x2) break; k=i<2?2.:i<4?3.:6.; }
+        float t1=lies?v.x-p1.x:v.y-p1.y, t2=lies?p2.x-v.x:p2.y-v.y, off=((t1<t2?a:b)<0.)!=(m-mid<0.)?.5-min(t1,t2)/(t1+t2):0., one=clamp(abs((2.*(n+o+e+w)+nw+ne+sw+se)/12.-m)/range,0.,1.);
+        one=(3.-2.*one)*one*one; off=max(off,one*one*.6); if(lies) v.y+=off*st; else v.x+=off*st; return texture2D(tS,v).rgb; }
+      `;
   function buildPost(waves, splat) {
-    flat = new T.Scene(); flatCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    flat = new T.Scene(); flatCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); const sight = Room.plain ? SMOOTH : SAMPLES;
     const pass = (uniforms, fragmentShader) => new T.ShaderMaterial({ uniforms, vertexShader: QUAD, fragmentShader, depthTest: false, depthWrite: false });
     bright = pass({ tS: { value: null }, uStep: { value: new T.Vector2() } }, `varying vec2 vU; uniform sampler2D tS; uniform vec2 uStep; void main(){ vec3 c=vec3(0.); for(int x=0;x<2;x++) for(int y=0;y<2;y++) c+=texture2D(tS,vU+(vec2(float(x),float(y))-.5)*uStep*2.).rgb; c*=.25; float l=max(c.r,max(c.g,c.b)); gl_FragColor=vec4(c*smoothstep(.62,1.0,l),1.); }`);
     blur = pass({ tS: { value: null }, uDir: { value: new T.Vector2() } }, `varying vec2 vU; uniform sampler2D tS; uniform vec2 uDir; void main(){ vec3 c=texture2D(tS,vU).rgb*.19; float w[5]; w[0]=.165;w[1]=.115;w[2]=.07;w[3]=.036;w[4]=.019; for(int i=0;i<5;i++){ vec2 d=uDir*(float(i)*1.7+1.2); c+=(texture2D(tS,vU+d).rgb+texture2D(tS,vU-d).rgb)*w[i]; } gl_FragColor=vec4(c,1.); }`);
     const num = v => ({ value: v });
     post = pass({ tS: num(null), tB: num(null), tW: num(waves), tP: num(splat), uRes: num(new T.Vector2(1, 1)), uT: num(0), uLevel: num(-.3), uUnder: num(0), uSlosh: num(0), uBub: num(0), uFlash: num(0), uRed: num(0), uDark: num(0), uShake: num(0), uZap: num(0), uSplat: num(0), uSoft: num(0), uGrey: num(.24) }, `
-      varying vec2 vU; uniform sampler2D tS,tB,tW,tP; uniform vec2 uRes; uniform float uT,uLevel,uUnder,uSlosh,uBub,uFlash,uRed,uDark,uShake,uZap,uSplat,uSoft,uGrey;
+      varying vec2 vU; uniform sampler2D tS,tB,tW,tP; uniform vec2 uRes; uniform float uT,uLevel,uUnder,uSlosh,uBub,uFlash,uRed,uDark,uShake,uZap,uSplat,uSoft,uGrey;${sight}
       float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
       void main(){
         vec2 uv=vU; float asp=uRes.x/uRes.y; vec2 p=vec2(uv.x*asp,uv.y), off=vec2(0.); float edge=smoothstep(.22,.78,length((uv-.5)*vec2(1.,.92)));
@@ -111,7 +128,7 @@
         if(uZap>.001){ float row=floor(uv.y*70.); off.x+=(h(vec2(row,floor(uT*34.)))-.5)*.10*uZap*step(.60,h(vec2(row*.31,floor(uT*22.)))); }
         off+=(vec2(h(vec2(uT,1.)),h(vec2(uT,2.)))-.5)*uShake*.018;
         vec2 q=clamp(uv+off,.001,.999); float ca=.0004+.0019*edge+uShake*.003+uZap*.008+uSoft*.006;
-        vec3 c=vec3(texture2D(tS,q+vec2(ca,0.)).r,texture2D(tS,q).g,texture2D(tS,q-vec2(ca,0.)).b), b=texture2D(tB,q).rgb;
+        vec3 c=vec3(clean(q+vec2(ca,0.)).r,clean(q).g,clean(q-vec2(ca,0.)).b), b=texture2D(tB,q).rgb;
         if(uSoft>.01){ vec2 r=vec2(.006,.010)*uSoft; c=(c+texture2D(tS,q+r).rgb+texture2D(tS,q-r).rgb+texture2D(tS,q+vec2(r.x,-r.y)).rgb+texture2D(tS,q-vec2(r.x,-r.y)).rgb)*.2; }
         c=1.-(1.-c)*(1.-b*.85);
         float l=dot(c,vec3(.3,.59,.11)); c=mix(c,vec3(l),uGrey); c*=vec3(1.,1.,.94); c=mix(c,c*c*(3.-2.*c),.35);
@@ -128,10 +145,10 @@
         c+=(h(uv*uRes+fract(uT)*91.)-.5)*(.032+uFlash*.02); gl_FragColor=vec4(c,1.); }`);
     // The same without water, electricity and torn colours: enough for most of a match, and much less work. Phones use it whenever they can.
     calmPost = pass(post.uniforms, `
-      varying vec2 vU; uniform sampler2D tS,tB; uniform vec2 uRes; uniform float uT,uFlash,uRed,uDark,uGrey;
+      varying vec2 vU; uniform sampler2D tS,tB; uniform vec2 uRes; uniform float uT,uFlash,uRed,uDark,uGrey;${sight}
       float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
       void main(){
-        vec2 m=vU-.5; vec3 c=texture2D(tS,vU).rgb; c=1.-(1.-c)*(1.-texture2D(tB,vU).rgb*.85);
+        vec2 m=vU-.5; vec3 c=clean(vU); c=1.-(1.-c)*(1.-texture2D(tB,vU).rgb*.85);
         float l=dot(c,vec3(.3,.59,.11)); c=mix(c,vec3(l),uGrey); c*=vec3(1.,1.,.94); c=mix(c,c*c*(3.-2.*c),.35);
         c=mix(c,vec3(l*1.25+.10,l*.10,l*.10),uRed*(.35+.65*smoothstep(.22,.78,length(m*vec2(1.,.92)))));
         c*=mix(1.,smoothstep(1.06,.26,length(m*vec2(1.10,1.02))),.86); c=mix(c,vec3(1.),uFlash)*(1.-uDark);
@@ -224,7 +241,7 @@
     scene.add(Room.sparks.mesh, Room.smoke.mesh, Room.chips.mesh, Room.motes.mesh);
     // things that never move don't have to be worked out every frame
     scene.traverse(o => { if (o.isMesh && !o.parent.parent) { o.updateMatrix(); o.matrixAutoUpdate = false; } });
-    canvas.addEventListener('webglcontextrestored', () => { if (!plain) scene.environment = mirrorOf(); Room.resize(); });
+    canvas.addEventListener('webglcontextrestored', () => { dot.sent = null; if (!plain) scene.environment = mirrorOf(); Room.resize(); });
     if (Room.phone) { const was = LL.Ladder.load().set.sharp; level = was >= 1 && was < STEPS.length ? was : 3; top = STEPS.length - 1; }
     Object.assign(Room, { scene, cam, ren, lights, canvas, ready: true });
     Room.resize();
@@ -237,10 +254,10 @@
     Room.px = px; ren.setPixelRatio(px); ren.setSize(Room.W, Room.H, false);
     for (const t of [target, half, blurred]) if (t) t.dispose();
     const o = { minFilter: T.LinearFilter, magFilter: T.LinearFilter, format: T.RGBAFormat }, W = Math.max(2, Math.round(Room.W * px)), H = Math.max(2, Math.round(Room.H * px));
-    target = ren.capabilities.isWebGL2 ? new T.WebGLMultisampleRenderTarget(W, H, o) : new T.WebGLRenderTarget(W, H, o);
+    target = ren.capabilities.isWebGL2 && !Room.plain ? new T.WebGLMultisampleRenderTarget(W, H, o) : new T.WebGLRenderTarget(W, H, o);
     if (target.samples) target.samples = Room.samples === undefined ? 4 : Room.samples;
     target.texture.encoding = T.sRGBEncoding;                        // the scene arrives ready to be shown
-    const small = Room.plain ? 3 : 2; half = new T.WebGLRenderTarget(W >> small, H >> small, o); blurred = new T.WebGLRenderTarget(W >> small, H >> small, o);
+    const small = Room.plain ? 3 : 2; o.depthBuffer = false; half = new T.WebGLRenderTarget(W >> small, H >> small, o); blurred = new T.WebGLRenderTarget(W >> small, H >> small, o);
     post.uniforms.uRes.value.set(W, H); for (const b of ['sparks', 'smoke', 'chips', 'motes']) Room[b].material.uniforms.uScale.value = H * .9;
     frame();
   };
@@ -304,14 +321,29 @@
     s.traverse(o => { if (o.isMesh && o.frustumCulled) { o.frustumCulled = false; hidden.push(o); } });       // also what is out of sight now
     nth |= 1; Room.draw(); for (const o of hidden) o.frustumCulled = true;                                    // with the shadows
   };
+  // Some graphics lose the picture that the room is drawn into, and then the last one stays on the screen while the match goes on (seen on Android 14 with
+  // an old web view). So on a phone a dark dot in its corner changes its shade every second and is read back a moment later, without waiting for it.
+  // If it isn't there, the pictures are made anew. Where it was never seen at all, reading is what doesn't work, and I soon stop asking.
+  const dot = { due: 0, shade: 12, buffer: null, sent: null, read: new Uint8Array(4), seen: false }; Room.lost = 0;      // lost: how often that happened
+  function leaveDot(gl) {
+    if (dot.sent || Room.t < dot.due) return;
+    dot.due = Room.t + 1; dot.shade = dot.shade > 40 ? 12 : dot.shade + 16;
+    target.scissor.set(0, 0, 1, 1); target.scissorTest = true; ren.setRenderTarget(target); ren.setClearColor(dot.shade * 0x10101); ren.clear(true, false, false); target.scissorTest = false;
+    dot.buffer = gl.createBuffer(); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, dot.buffer); gl.bufferData(gl.PIXEL_PACK_BUFFER, 4, gl.STREAM_READ); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, 0); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); dot.sent = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+  }
+  function findDot(gl) {
+    if (!dot.sent || gl.getSyncParameter(dot.sent, gl.SYNC_STATUS) !== gl.SIGNALED) return;
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, dot.buffer); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, dot.read); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); gl.deleteBuffer(dot.buffer); gl.deleteSync(dot.sent); dot.sent = null;
+    if (Math.abs(dot.read[0] - dot.shade) < 5) dot.seen = true; else if (Room.lost < (dot.seen ? 40 : 3)) { Room.lost++; Room.resize(); }
+  }
   let nth = 0, known = 0;
   Room.draw = () => {
     if (!Room.ready) return;
-    nth++; ren.info.reset();
+    nth++; ren.info.reset(); const gl = Room.plain && ren.capabilities.isWebGL2 ? ren.getContext() : null; if (gl) findDot(gl);
     const intro = Room.mode === 'versus' && LL.Intro && LL.Intro.scene;
     ren.shadowMap.autoUpdate = !Room.phone || nth % 2 === 0 || !!Room.testing;
     ren.setRenderTarget(target); ren.render(intro ? LL.Intro.scene : scene, intro ? LL.Intro.cam : cam);
-    ren.shadowMap.autoUpdate = false;
+    ren.shadowMap.autoUpdate = false; if (gl) leaveDot(gl);
     const pass = (material, from, to) => { flat.quad.material = material; material.uniforms.tS.value = from.texture; ren.setRenderTarget(to); ren.render(flat, flatCam); };
     bright.uniforms.uStep.value.set(1 / half.width / 2, 1 / half.height / 2); pass(bright, target, half);
     for (let i = 0; i < (Room.plain ? 1 : 2); i++) { const s = 1 + i * 1.6; blur.uniforms.uDir.value.set(s / half.width, 0); pass(blur, half, blurred); blur.uniforms.uDir.value.set(0, s / half.height); pass(blur, blurred, half); }
