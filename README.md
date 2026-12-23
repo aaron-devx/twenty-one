@@ -132,11 +132,11 @@ No `npm install` and no build step. Phones only let a page read their movement o
 ## How it works
 
 ```text
-you · bots.js   →   rules.js                →   game.js                  →   room.js    three.js scene
-  (a move)          (state + move = events)     (plays events in order)      ui.js      totals, pages
-                                                   ↓                         sound.js   Web Audio
-                                                ladder.js
-                                                (Elo, coins, skins)
+you · bots.js  →  rules.js        →  game.js            →  room.js   three.js scene
+  (a move)        (state + move      (plays the events     ui.js     totals, pages
+                   = events)          in order)            sound.js  Web Audio
+                                         ↓
+                                     ladder.js  Elo, coins, skins
 ```
 
 - `rules.js` knows nothing about drawing or sound, so a whole match also runs in Node.
@@ -148,8 +148,11 @@ More in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 ## Build
 
 ```bash
-node tools/build.js                                      # dist/web: the website, dist/www: the app's files
-KEY=my.jks KEY_PASS=password.txt android/build.sh 1.4    # dist/Twenty-One.apk, signed with your own key
+# dist/web is the website, dist/www holds the app's files
+node tools/build.js
+
+# dist/Twenty-One.apk, signed with your own key
+KEY=my.jks KEY_PASS=password.txt android/build.sh 1.4
 ```
 
 Every push to `main` builds the website again and puts it online. The Android build needs no Gradle, and the app asks for no permissions.
@@ -159,9 +162,14 @@ Every push to `main` builds the website again and puts it online. The Android bu
 ```bash
 npm install --no-save playwright && npx playwright install chromium
 
-KIND=saw node tools/shot.js index.html shots tools/tests/i1.js 1280x720    # a match with mouse and keyboard
-node tools/shot.js index.html shots tools/tests/p1.js 844x390 touch        # the same on a phone
-node tools/build.js && node tools/tests/offline.js web                     # the website with the internet gone
+# a match with mouse and keyboard
+KIND=saw node tools/shot.js index.html shots tools/tests/i1.js 1280x720
+
+# the same on a phone
+node tools/shot.js index.html shots tools/tests/p1.js 844x390 touch
+
+# the website with the internet gone
+node tools/build.js && node tools/tests/offline.js web
 ```
 
 All checks are listed in **[tools/tests/README.md](tools/tests/README.md)**. The Android workflow plays the APK on Android 14 and 16.
