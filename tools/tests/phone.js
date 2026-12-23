@@ -67,7 +67,7 @@ async function play() {
   await sleep(3500); await tap(W * .75, H * .55, 2); await until('two touches draw a card', cards + ' > ' + had, 10); shot('drawn');                                        // the question lives for 2.6 seconds
   sh('input', 'keyevent', 'KEYCODE_HOME'); await sleep(6000); shot('home'); sh('am', 'start', '-W', '-n', APP + '/.MainActivity');
   const before = await ask('LL.Game.drawn'); await until('back from the home screen, the same match waits, paused', "LL.Room.mode === 'match' && LL.Clock.held && LL.Game.drawn > " + (before + 2), 30); shot('back');
-  sh('input', 'keyevent', 'KEYCODE_BACK'); await until('the back button goes on with the match', '!LL.Clock.held', 10); await sleep(1500); seen('back');
+  sh('input', 'keyevent', 'KEYCODE_BACK'); await until('the back button goes on with the match', '!LL.Clock.held', 10); await sleep(1500); await until('and I look at the table again', 'Math.abs(LL.Room.gaze.yaw) < .2', 5); seen('back');
   sh('input', 'keyevent', 'KEYCODE_BACK'); await until('the back button pauses it again', 'LL.Clock.held', 10); shot('pause');
   const errors = await ask('[...LL.Game.troubles]'); ok('no errors in the game ' + errors.join(' | '), !errors.length);
 }

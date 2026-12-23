@@ -37,5 +37,7 @@ module.exports = async (page, shot) => {
   for (let i = 0; i < 4; i++) { await feel(0, .1); await page.evaluate(() => run(.25)); } r = await st(); ok('phone up: ' + c.pitch.toFixed(2) + ' -> ' + r.pitch.toFixed(2), r.pitch > c.pitch + .25); await shot('phone_up');
   await page.evaluate(() => run(2.5)); r = await st(); ok('back to the middle when the sensor goes quiet: ' + r.yaw.toFixed(2) + ' ' + r.pitch.toFixed(2), Math.abs(r.yaw - y0) < .12);
   await tapOn('#pause'); await page.evaluate(() => run(.3)); await shot('pause'); ok('paused', await page.evaluate(() => LL.Clock.held));
+  await feel(.8, -.1); await tapOn('#choice [data-i="0"]'); for (let i = 0; i < 4; i++) { await feel(.8, -.1); await page.evaluate(() => run(.25)); }
+  r = await st(); ok('after a pause, where the phone points is straight ahead: ' + r.yaw.toFixed(2), !(await page.evaluate(() => LL.Clock.held)) && Math.abs(r.yaw - y0) < .12); await shot('resumed');
   console.log(out.join('\n'));
 };

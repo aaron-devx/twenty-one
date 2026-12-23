@@ -133,7 +133,7 @@
 
   G.pause = () => {
     if (!cur || C.held) return; const m = cur; C.held = true; Snd.hush(true);
-    const back = () => { C.held = false; Snd.hush(false); };
+    const back = () => { C.held = false; Snd.hush(false); Look.center(); };      // the phone was put down or turned meanwhile: where it points now is straight ahead
     U.choose('Paused', [['Resume', back], ['Settings', () => { Snd.hush(false); U.book('Settings', () => { U.show('match'); U.place(); C.held = false; G.pause(); }); }], ['Leave', () => {
       if (!m.o.ranked) { back(); return G.home(); }
       U.choose('Leaving counts as a loss', [['Keep playing', back], ['Leave', () => { back(); stop(); D.dropMatch(); const rec = D.record(m.r, false, true); Room.fx.dark = .5; Snd.music('dead'); Snd.fear(0); show(m, false, rec, 'You left'); }]]);
