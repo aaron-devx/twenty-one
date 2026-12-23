@@ -1,0 +1,88 @@
+<!doctype html>
+<meta charset="utf-8">
+<base href="/">
+<title>Sound check</title>
+<script src="js/sound.js"></script>
+<script>
+  // Used by check.js. Plays a list of calls [second, code] through the real engine into an offline audio context.
+  const S = LL.Sound, lists = S.lists;
+  const takes = name => lists.CUTS[name].length - 1;
+  const turn = name => lists.LOOPS[name][0];
+  const voiceFile = (who, foe) => who === 'me' ? 'me' : who === 'tv' ? 'speaker' : lists.FOES[foe][0];
+  const words = (who, foe, line) => lists.LINES[voiceFile(who, foe)][line].map(cut => cut[3]);
+  const sleep = ms => new Promise(done => setTimeout(done, ms));
+
+  // The step from the last moment of an endless sound to its first one, against the largest steps it usually makes there.
+  function join(name) {
+    const tape = lists.shelf[name].buffer;
+    let worst = 0;
+    for (let c = 0; c < tape.numberOfChannels; c++) {
+      const d = tape.getChannelData(c), n = d.length, steps = [], step = i => Math.abs(d[(i + 1 + n) % n] - d[(i + n) % n]);
+      for (let i = -1500; i < 1500; i++) if (Math.abs(i) > 4) steps.push(step(i));
+      steps.sort((a, b) => a - b);
+      worst = Math.max(worst, Math.max(step(-2), step(-1), step(0)) / steps[Math.floor(steps.length * .995)]);
+    }
+    return worst;
+  }
+
+  // Makes this browser decode like one that leaves the silence before an mp3 in place.
+  function lateDecoder(extra) {
+    const decode = BaseAudioContext.prototype.decodeAudioData;
+    BaseAudioContext.prototype.decodeAudioData = function (data, done, fail) {
+      return decode.call(this, data).then(tape => {
+        const late = this.createBuffer(1, tape.length + extra, tape.sampleRate);
+        late.getChannelData(0).set(tape.getChannelData(0), extra);
+        done(late);
+      }, fail);
+    };
+  }
+
+  async function filesHere() {
+    for (let i = 0; i < 400 && S.state().waiting; i++) await sleep(50);
+  }
+
+  // The engine remembers what was asked last, also into the next context. Every render begins from nothing.
+  const dice = Math.random;
+  function allQuiet() {
+    Math.random = dice;
+    S.names.loop.forEach(name => S.loop(name, false));
+    S.music(null);
+    S.bed(null);
+    S.layer(0);
+    S.fear(0);
+    S.under(0);
+  }
+
+  async function render(secs, calls, o = {}) {
+    const rate = o.rate || 44100, dt = o.dt || 1 / 30, ctx = new OfflineAudioContext(2, Math.ceil(secs * rate), rate);
+    const list = calls.map(([t, code]) => ({ t, run: new Function('S', 'now', code) })).sort((a, b) => a.t - b.t), seen = { nodes: 0, live: 0, states: [] };
+    allQuiet();
+    S.start(ctx);
+    if (!o.empty) await filesHere();
+    for (let t = 0; t < secs - .01; t += dt) {
+      ctx.suspend(t).then(() => {
+        while (list.length && list[0].t <= t + .001) list.shift().run(S, t);
+        S.tick(dt);
+        const s = S.state();
+        seen.nodes = Math.max(seen.nodes, s.nodes);
+        seen.live = Math.max(seen.live, s.live.length);
+        if (o.watch) seen.states.push([+t.toFixed(3), s.nodes, s.live.length]);
+        ctx.resume();
+      });
+    }
+    const sound = await ctx.startRendering(), problem = S.state().problem;
+    return { pcm: pack(sound), nodes: seen.nodes, live: seen.live, states: seen.states, problem: problem && String(problem.stack || problem) };
+  }
+
+  // Two channels of floats, side by side, as text for the way back to node.
+  function pack(sound) {
+    const a = sound.getChannelData(0), b = sound.getChannelData(1), both = new Float32Array(a.length * 2);
+    for (let i = 0; i < a.length; i++) {
+      both[i * 2] = a[i];
+      both[i * 2 + 1] = b[i];
+    }
+    const bytes = new Uint8Array(both.buffer), bits = [];
+    for (let i = 0; i < bytes.length; i += 32768) bits.push(String.fromCharCode.apply(null, bytes.subarray(i, i + 32768)));
+    return btoa(bits.join(''));
+  }
+</script>

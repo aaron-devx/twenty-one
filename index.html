@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Twenty-One</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- One wide stage. On a phone held upright it is turned on its side, so the game is always landscape. -->
+<div id="app">
+<canvas id="view" aria-hidden="true"></canvas>
+
+<section id="menu" class="screen">
+  <h1>Twenty-One</h1>
+  <nav id="menuList" aria-label="Main menu"></nav>
+  <p id="purse"></p>
+</section>
+
+<section id="versus" class="screen" hidden></section>
+
+<section id="match" class="screen" hidden>
+  <output id="foeTotal" class="total" aria-label="Enemy total"></output>
+  <output id="myTotal" class="total" aria-label="Your total"></output>
+  <output id="time" aria-label="Seconds left" hidden></output>
+  <div id="tags" aria-hidden="true"></div>
+  <ul id="hints"></ul>
+  <div id="ask" hidden></div>
+  <div id="played" hidden></div>
+  <p id="said" hidden></p>
+  <button id="star" aria-label="Trump cards" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l8 17.5 19 2.3-14 13 3.7 18.8L32 48.2l-16.7 9.4L19 38.8l-14-13 19-2.3z"/></svg><b></b></button>
+  <aside id="trumps" hidden><div id="tiles"></div><div id="about"><h3></h3><p></p></div></aside>
+  <button id="pause" aria-label="Pause"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 14v36M41 14v36"/></svg></button>
+  <p id="live" class="sr" role="status"></p>
+</section>
+
+<section id="after" class="screen" hidden></section>
+
+<section id="book" class="screen" hidden><div class="page"><header><h2 id="bookTitle"></h2><div id="bookTabs" class="tabs"></div><span id="bookCoins"></span><button id="bookClose" aria-label="Close"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 14l36 36M50 14L14 50"/></svg></button></header><div id="bookBody"></div></div></section>
+
+<div id="choice" hidden role="dialog" aria-modal="true"></div>
+</div>
+
+<script src="js/three.min.js"></script>
+<script src="js/clock.js"></script>
+<script src="js/gear.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/bots.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/skins.js"></script>
+<script src="js/ladder.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/art.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/plain.js"></script>
+<script src="js/avatar.js"></script>
+<script src="js/tv.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/machines.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/room.js"></script>
+<script src="js/look.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

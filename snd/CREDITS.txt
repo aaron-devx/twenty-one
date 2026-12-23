@@ -1,0 +1,153 @@
+SOUND CREDITS
+
+Every file here was cut, mixed and changed for this game by tools/sound/build.sh.
+
+WHERE THE SOUNDS COME FROM
+
+1. SFX Kit by Wyzowl, https://github.com/wyzowl/sfx-kit (packed as @fastmotion/sfx). CC0 1.0: no credit needed, given with thanks.
+2. earshot by Leon Lin, https://github.com/Leonxlnx/earshot (packed as @storytype/sounds-earshot). MIT, notice below.
+   Some of its sounds were made from public domain recordings; the people who recorded the ones used here are listed below.
+3. Voices: spoken by RHVoice by Olga Yakovleva (voices bdl, alan, slt, clb; LGPL 2.1 or later) and by flite of Carnegie Mellon University
+   (voices rms, awb; free to use), then reshaped with the WORLD vocoder. Nobody real is imitated. The lines were written for this game.
+4. Electricity, hums, drones and strings were made by code in tools/sound; the files made by nothing else are marked below.
+5. The music was written for this game. js/sound.js plays it from the single notes in notes.mp3, drums.mp3, drone.mp3 and string.mp3.
+
+WHAT EACH FILE IS MADE OF
+
+air.mp3: earshot: fridge-hum, room_tone-quiet
+cards.mp3: SFX Kit: appear-flip-quick, foley-card-slide, foley-plastic-touch, click-clip-medium, click-clip-soft, click-tap-soft; earshot: book-place, cajon-bass, cards-shuffle, flick-paper, hit-slap, knock-table, next-page, paper-card, slide-paper, tap-knuckle
+chair.mp3: earshot: bulb-burst, switch-heater, switch-industrial, thunder-crack, water-sizzle
+chair_hum.mp3: made by code only
+drone.mp3: made by code only
+drums.mp3: earshot: door-slam, tom-floor, tom-mid
+end.mp3: earshot: bass_drum-orchestral, door-slam, hit-crit, note-grand_piano, swell-gong
+foe_big.mp3: speech engines
+foe_dry.mp3: speech engines
+foe_mask.mp3: speech engines
+foe_nurse.mp3: speech engines
+foe_old.mp3: speech engines
+foe_widow.mp3: speech engines
+me.mp3: speech engines; earshot: breath-pant, gasp-breath
+notes.mp3: earshot: clock-tick, frame_drum-deep, note-felt_piano, note-grand_piano, note-muted_guitar, note-upright_bass, note-wood_block, rim-click, shaker-tick, swell-gong, tom-mid
+people.mp3: earshot: breath-pant, gasp-breath, heart-beat, laugh-person, scream-person, sigh-person
+room.mp3: SFX Kit: mechanical-ratchet-heavy; earshot: anvil-strike, brake_drum-hit, chain-rattle, hit-metal, step-metal, switch-industrial, switch-panel
+round.mp3: SFX Kit: appear-flip-quick; earshot: bass_drum-orchestral, door-slam, flick-paper, gate-metal, hit-crit, next-page, note-grand_piano, rise-tension, switch-panel
+saw.mp3: earshot: brake_drum-hit, break-crate, chain-rattle, chainsaw-cut, dice-throw, drop-sack, garage_door-open, hit-wood, knock-hollow, land-wood, lock-latch, switch-panel
+saw_idle.mp3: earshot: chainsaw-cut
+saw_rev.mp3: earshot: chainsaw-cut
+speaker.mp3: speech engines; earshot: switch-panel
+string.mp3: made by code only
+time.mp3: earshot: clock-tick, impact-slam, paper-card, stamp-press, stopwatch-tick, switch-lamp
+trump.mp3: SFX Kit: foley-plastic-touch, click-clip-medium, click-clip-soft, mechanical-lock-heavy, mechanical-ratchet-heavy, shimmer-short-soft; earshot: bulb-burst, chain-rattle, dial-click, door-slam, drawer-slide, gun-reload, hit-metal, lock-latch, next-page, paper-card, paper-tear, slide-paper, step-metal, switch-panel, toggle-rocker_off, trap-snap
+tv.mp3: earshot: bass_drum-orchestral, door-slam, hit-crit, switch-lamp, switch-panel, switch-power_strip, toggle-rocker_on
+tv_hum.mp3: made by code only
+ui.mp3: SFX Kit: foley-card-slide, click-hover-soft, click-latch-soft, click-rocker-soft, click-toggle-off-medium; earshot: coin-drop, coins-handful, drawer-slide, flick-paper, hit-metal, lock-latch, note-grand_piano, toggle-rocker_off
+under.mp3: earshot: underwater-deep
+versus.mp3: earshot: bass_drum-orchestral, bulb-burst, cloth-flag, door-slam, gate-metal, hit-crit, impact-metal, shutter-mirror, step-metal, tom-floor
+water.mp3: SFX Kit: mechanical-ratchet-heavy; earshot: brake_drum-hit, bubble-rise, chain-rattle, door-creak, drain-gurgle, drink-pour, dumbbell-place, faucet-run, garage_door-open, gate-metal, glass-knock, lock-latch, splash-plunge, step-metal, straw-bubbles, switch-heater, toilet-flush, underwater-deep
+water_run.mp3: earshot: drink-pour, faucet-run
+
+RECORDINGS BEHIND THE EARSHOT SOUNDS USED HERE
+
+"Laugh 01.wav" by ANARKYA, CC0 1.0, https://freesound.org/people/ANARKYA/sounds/388252/ (in: laugh-person)
+"Clock Ticking" by BenjaminNelan, CC0 1.0, https://freesound.org/people/BenjaminNelan/sounds/321084 (in: dial-click)
+"Bag Drop Soft Surface 2" by BenjaminNelan, CC0 1.0, https://freesound.org/people/BenjaminNelan/sounds/584441 (in: drop-sack, impact-slam)
+"Breathless Man" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/breathless-man-s1103.html (in: breath-pant)
+"Breathless Woman" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/breathless-woman-s1345.html (in: breath-pant)
+"Bulb bursting #5" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/bulb-bursting-5-s2043.html (in: bulb-burst)
+"Bulb bursting #4" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/bulb-bursting-4-s2042.html (in: bulb-burst)
+"Bulb bursting #1" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/bulb-bursting-1-s2039.html (in: bulb-burst)
+"Medium chain #2" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/medium-chain-2-s0361.html (in: chain-rattle)
+"Medium Chain #1" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/medium-chain-1-s0360.html (in: chain-rattle)
+"Small chain #3" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/small-chain-3-s0357.html (in: chain-rattle)
+"Chainsaw #2" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/chainsaw-2-s0707.html (in: chainsaw-cut)
+"Chainsaw (Starting)" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/chainsaw-starting-s0982.html (in: chainsaw-cut)
+"Flag #6" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/flag-6-s1792.html (in: cloth-flag)
+"Flag #4" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/flag-4-s1790.html (in: cloth-flag)
+"Flag #2" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/flag-2-s1788.html (in: cloth-flag)
+"Two dice on wooden table" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/two-dice-on-wooden-table-s0581.html (in: dice-throw)
+"Creaking Door #2" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/creaking-door-2-s3205.html (in: door-creak)
+"Creaking Door #8" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/creaking-door-8-s3211.html (in: door-creak)
+"Freezer closure" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/freezer-closure-s0446.html (in: door-slam, impact-slam)
+"Door closures" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/door-closures-s0545.html (in: door-slam, impact-slam)
+"Draining a bathtub" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/draining-a-bathtub-s0439.html (in: drain-gurgle)
+"Gurgling sink #1" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/gurgling-sink-1-s1026.html (in: drain-gurgle)
+"Glass of Soda" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/glass-of-soda-s0117.html (in: drink-pour)
+"Hot Water in Mug #2" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/hot-water-in-mug-2-s3312.html (in: drink-pour)
+"Cold water in mug #1" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/cold-water-in-mug-s1156.html (in: drink-pour)
+"Apartment door, closing #3" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/apartment-door-closing-3-s2423.html (in: drop-sack, impact-slam)
+"Apartment door, closing #4" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/apartment-door-closing-4-s2424.html (in: drop-sack, impact-slam)
+"Canvas bag on floor" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/canvas-bag-on-floor-s0576.html (in: drop-sack, impact-slam)
+"Dumbbell, placed #3" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/dumbbell-placed-3-s3295.html (in: dumbbell-place)
+"Dumbbell, placed #3" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/dumbbell-placed-3-s3297.html (in: dumbbell-place)
+"Faucet #3" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/faucet-3-s0652.html (in: faucet-run)
+"Pages that Turn #9" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/pages-that-turn-9-s2216.html (in: flick-paper, next-page, slide-paper)
+"Pages that Turn #5" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/pages-that-turn-5-s2212.html (in: flick-paper, next-page, slide-paper)
+"Pages that turn #6" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/pages-that-turn-6-s2213.html (in: flick-paper, next-page, slide-paper)
+"Metal barrier: Closure #1" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/grinding-metal-barrier-closure-1-s2358.html (in: gate-metal)
+"Metal barrier: Opening #3" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/grinding-metal-barrier-opening-3-s2357.html (in: gate-metal)
+"Knock on a Glass Door #1" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/knock-on-a-glass-door-1-s0319.html (in: glass-knock)
+"Knock on a Glass Door #2" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/knock-on-the-glass-door-2-s0320.html (in: glass-knock)
+"Pistol, cocking #2" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/pistol-cocking-2-s1985.html (in: gun-reload)
+"Gun, loading #4" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/gun-loading-4-s1991.html (in: gun-reload)
+"Heart Beat" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/heart-beat-s0218.html (in: heart-beat)
+"Jumping on wooden pontoon #1" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/jumping-on-wooden-pontoon-1-s1841.html (in: land-wood)
+"Jumping on wooden pontoon #2" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/jumping-on-wooden-pontoon-2-s1842.html (in: land-wood)
+"Laughter of Children" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/laughter-of-children-s1660.html (in: laugh-person)
+"Sigh by the Mouth" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/sigh-by-the-mouth-s1405.html (in: sigh-person)
+"Chronograph #2" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/stopwatch-2-s2138.html (in: stopwatch-tick)
+"Water bubbles" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/water-bubbles-s0150.html (in: straw-bubbles)
+"Water Bubble #2" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/water-bubble-2-s0183.html (in: straw-bubbles)
+"Electric switch #2" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/electric-switch-2-s0052.html (in: switch-heater)
+"Industrial switch #1" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/industrial-switch-1-s3061.html (in: switch-industrial)
+"Industrial switch #2" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/industrial-switch-2-s3062.html (in: switch-industrial)
+"Industrial Switch #3" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/industrial-switch-3-s3063.html (in: switch-industrial)
+"Switch desk lamp" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/switch-desk-lamp-s0036.html (in: switch-lamp)
+"Switch #5" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/switch-5-s0321.html (in: switch-panel)
+"Switch on a power strip" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/switch-on-a-power-strip-s0027.html (in: switch-power_strip, toggle-rocker_off, toggle-rocker_on)
+"Flush #4" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/flush-4-s0838.html (in: toilet-flush)
+"Flush #5" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/flush-5-s2610.html (in: toilet-flush)
+"Trap" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/trap-s1234.html (in: trap-snap)
+"Quenching, cooling #1" by BigSoundBank (bigsoundbank.com), CC0 1.0, https://bigsoundbank.com/quenching-cooling-1-s1694.html (in: water-sizzle)
+"Thunder Clap in May.wav (by captainbenwick)" by captainbenwick, CC0 1.0, https://freesound.org/people/captainbenwick/sounds/635121 (in: thunder-crack)
+"Thunder Clap (by DaniloSFX)" by DaniloSFX, CC0 1.0, https://freesound.org/people/DaniloSFX/sounds/672776 (in: thunder-crack)
+"Tiny Splash (by dslrguide)" by dslrguide, CC0 1.0, https://freesound.org/people/dslrguide/sounds/321490 (in: splash-plunge)
+"Automatic Garage Roller Door Opening.wav" by freesoundjon01, CC0 1.0, https://freesound.org/people/freesoundjon01/sounds/202666/ (in: garage_door-open)
+"Male Gasp 1.wav" by jawbutch, CC0 1.0, https://freesound.org/people/jawbutch/sounds/344407/ (in: gasp-breath)
+"Male Gasp 4.wav" by jawbutch, CC0 1.0, https://freesound.org/people/jawbutch/sounds/344415/ (in: gasp-breath)
+"Gasp 4.wav" by jayfrosting, CC0 1.0, https://freesound.org/people/jayfrosting/sounds/333396/ (in: gasp-breath)
+"Fridge" by Joseph Sardin (BigSoundBank.com), CC0 1.0, https://bigsoundbank.com/fridge-s1157.html (in: fridge-hum)
+"Apartment Closed Window" by Joseph Sardin (BigSoundBank.com), CC0 1.0, https://bigsoundbank.com/apartment-closed-window-s2387.html (in: room_tone-quiet)
+"Underwater" by Joseph Sardin (BigSoundBank.com), CC0 1.0, https://bigsoundbank.com/underwater-s3430.html (in: underwater-deep)
+"Big Rusty Drums" by Karoryfer Samples, CC0 1.0, https://github.com/sfzinstruments/karoryfer.big-rusty-drums (in: rim-click, tom-floor, tom-mid)
+"rpg-audio/dropLeather" by Kenney (kenney.nl), CC0 1.0, https://kenney.nl/assets/rpg-audio (in: book-place, door-creak, drop-sack, impact-slam, lock-latch)
+"Wood Knock" by Mrguff, CC0 1.0, https://freesound.org/people/Mrguff/sounds/369710 (in: knock-hollow)
+"Splash-eau-goudron1.wav (by rombart)" by rombart, CC0 1.0, https://freesound.org/people/rombart/sounds/186748 (in: splash-plunge)
+"Knock on Wood.wav" by thatkellytrna, CC0 1.0, https://freesound.org/people/thatkellytrna/sounds/425780/ (in: knock-table)
+"VCSL" by Versilian Studios, CC0 1.0, https://github.com/sgossner/VCSL (in: anvil-strike, brake_drum-hit, cajon-bass, frame_drum-deep, rim-click, rise-tension, shaker-tick, swell-gong, tom-floor)
+"Woman scream.wav" by Vidrik, CC0 1.0, https://freesound.org/people/Vidrik/sounds/384213/ (in: scream-person)
+"bdrum_f_1.wav" by vsco, CC0 1.0, https://github.com/sgossner/VSCO-2-CE (in: bass_drum-orchestral, note-felt_piano, rise-tension)
+
+LICENCE OF EARSHOT
+
+MIT License
+
+Copyright (c) 2026 Leon Lin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

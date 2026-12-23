@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><base href="/"><title>Room test</title>
+<link rel="stylesheet" href="css/fonts.css"><style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="view"></canvas>
+<script src="js/three.min.js"></script><script src="js/clock.js"></script><script src="js/gear.js"></script><script src="js/rules.js"></script><script src="js/bots.js"></script><script src="js/cast.js"></script><script src="js/skins.js"></script><script src="js/ladder.js"></script><script src="js/sound.js"></script><script src="js/art.js"></script><script src="js/kit.js"></script><script src="js/avatar.js"></script><script src="js/tv.js"></script><script src="js/cards.js"></script><script src="js/room.js"></script>
+<script>
+  const R = LL.Room;
+  window.boot = async () => {
+    await Promise.all(['700 60px "Barlow Condensed"', '400 20px "Share Tech Mono"', '600 20px "Chakra Petch"'].map(f => document.fonts.load(f)));
+    R.testing = true; R.sharp = 1; const t0 = performance.now(); if (!R.init(document.getElementById('view'))) return 'no 3D';
+    R.resize(innerWidth, innerHeight); R.fx.dark = 0; return Math.round(performance.now() - t0) + ' ms';
+  };
+  window.run = (secs, dt) => { for (let t = 0; t < secs; t += dt || 1 / 30) { LL.Clock.step(dt || 1 / 30); R.tick(dt || 1 / 30); } R.draw(); };
+</script>
